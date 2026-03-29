@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velaris Motors — Onde desempenho encontra elegância</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VELARIS MOTORS — PREMIUM CSS
+   ============================================================ */
+
+:root {
+  --black:   #0B0B0C;
+  --gold:    #C9A14A;
+  --gold-lt: #E2BE7A;
+  --gold-dk: #8B6D2E;
+  --grafite: #1F1F22;
+  --mid:     #2E2E33;
+  --white:   #F5F5F5;
+  --muted:   #9A9A9F;
+  --serif:   'Cormorant Garamond', Georgia, serif;
+  --sans:    'Syne', sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-gold: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dk); border-radius: 2px; }
+
+/* ── SCROLL PROGRESS ───────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-lt));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ── CUSTOM CURSOR ─────────────────────────── */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s var(--ease-gold), width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,161,74,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s var(--ease-out-expo), width 0.3s, height 0.3s, border-color 0.3s;
+}
+body:has(a:hover, button:hover, .card:hover) #cursor { width: 20px; height: 20px; background: var(--gold-lt); }
+body:has(a:hover, button:hover, .card:hover) #cursor-ring { width: 60px; height: 60px; border-color: var(--gold); }
+
+/* ── LOADING SCREEN ────────────────────────── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 99997;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: opacity 0.6s var(--ease-out-expo), visibility 0.6s;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+
+.loader-logo {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  color: var(--white);
+}
+.loader-logo span { color: var(--gold); }
+
+.loader-bar {
+  width: 200px;
+  height: 1px;
+  background: var(--mid);
+  position: relative;
+  overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loader-sweep 1.4s var(--ease-out-expo) forwards;
+}
+@keyframes loader-sweep {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ── NAV ───────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled {
+  background: rgba(11,11,12,0.85);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  padding: 14px 60px;
+  border-bottom: 1px solid rgba(201,161,74,0.12);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo .dot { color: var(--gold); font-size: 1.6rem; }
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease-out-expo);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  background: var(--gold);
+  padding: 10px 24px;
+  border: none;
+  cursor: none;
+  transition: background 0.25s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+/* ── HERO ──────────────────────────────────── */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg, rgba(11,11,12,0.92) 0%, rgba(11,11,12,0.6) 50%, rgba(11,11,12,0.85) 100%),
+    url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1600&q=80&fm=webp') center/cover no-repeat;
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+#hero.loaded .hero-bg { transform: scale(1); }
+
+/* Geometric SVG overlay */
+.hero-geo {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px;
+  max-width: 800px;
+}
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.7s 0.4s var(--ease-out-expo) forwards;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.9s 0.6s var(--ease-out-expo) forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(245,245,245,0.65);
+  max-width: 480px;
+  margin-bottom: 48px;
+  line-height: 1.75;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.85s var(--ease-out-expo) forwards;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.7s 1.05s var(--ease-out-expo) forwards;
+}
+
+.btn-primary {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  background: var(--gold);
+  padding: 16px 38px;
+  border: none;
+  cursor: none;
+  transition: background 0.25s, transform 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+.btn-outline {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  border: 1px solid rgba(245,245,245,0.3);
+  padding: 16px 38px;
+  cursor: none;
+  transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px; left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.6s 1.4s forwards;
+}
+.hero-scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scroll-line {
+  width: 50px; height: 1px;
+  background: var(--mid);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: slide-line 2s 1.4s var(--ease-out-expo) infinite;
+}
+@keyframes slide-line {
+  0%   { left: -100%; }
+  50%  { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* Gold corner accent */
+.hero-corner {
+  position: absolute;
+  top: 0; right: 0;
+  width: 300px; height: 300px;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeIn 1s 0.8s forwards;
+}
+
+/* ── GENERIC SECTION ───────────────────────── */
+section { padding: 120px 60px; }
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 30px; height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* ── DIFERENCIAIS ──────────────────────────── */
+#diferenciais {
+  background: var(--grafite);
+  position: relative;
+  overflow: hidden;
+}
+#diferenciais::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+#diferenciais::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.dif-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.dif-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.dif-item {
+  background: rgba(11,11,12,0.5);
+  padding: 48px 36px;
+  border: 1px solid rgba(201,161,74,0.08);
+  transition: background 0.35s, border-color 0.35s, transform 0.35s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+.dif-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease-out-expo);
+}
+.dif-item:hover { background: rgba(201,161,74,0.06); border-color: rgba(201,161,74,0.25); transform: translateY(-4px); }
+.dif-item:hover::before { width: 100%; }
+
+.dif-icon {
+  width: 52px; height: 52px;
+  margin-bottom: 28px;
+  color: var(--gold);
+}
+.dif-icon path, .dif-icon circle, .dif-icon polyline, .dif-icon line, .dif-icon rect {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 1s var(--ease-out-expo);
+}
+.dif-item.revealed .dif-icon path,
+.dif-item.revealed .dif-icon circle,
+.dif-item.revealed .dif-icon polyline,
+.dif-item.revealed .dif-icon line,
+.dif-item.revealed .dif-icon rect {
+  stroke-dashoffset: 0;
+}
+
+.dif-item h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--white);
+}
+.dif-item p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* ── DESTAQUES ─────────────────────────────── */
+#destaques {
+  background: var(--black);
+}
+
+.dest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 64px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--grafite);
+  border: 1px solid rgba(201,161,74,0.08);
+  overflow: hidden;
+  cursor: none;
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,161,74,0.2);
+}
+
+.card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.88) saturate(0.85);
+  transition: filter 0.4s, transform 0.6s var(--ease-out-expo);
+  transform: scale(1.02);
+}
+.card:hover .card-img {
+  filter: brightness(1) saturate(1);
+  transform: scale(1.07);
+}
+
+.card-body {
+  padding: 24px;
+  position: relative;
+}
+.card-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.card-name {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.card-year { font-size: 0.8rem; color: var(--muted); }
+.card-price {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.card-btn {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  border: 1px solid rgba(245,245,245,0.12);
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+.card-btn:hover { color: var(--black); border-color: var(--gold); background: var(--gold); cursor: none; }
+
+/* ── BRAND STORY ───────────────────────────── */
+#brand {
+  background: linear-gradient(160deg, var(--grafite) 0%, #141416 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+#brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,161,74,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.brand-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.brand-text .section-title { font-size: clamp(2.5rem, 4vw, 4rem); }
+
+.brand-quote {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--white);
+  margin: 32px 0;
+  padding-left: 28px;
+  border-left: 2px solid var(--gold);
+}
+
+.brand-body {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 40px;
+}
+
+.brand-stats {
+  display: flex;
+  gap: 48px;
+}
+.stat-val {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-val span { font-size: 1.4rem; }
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.brand-visual {
+  position: relative;
+}
+.brand-car-img {
+  width: 100%;
+  aspect-ratio: 5/4;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.8) contrast(1.1);
+}
+.brand-frame {
+  position: absolute;
+  top: -20px; right: -20px;
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
+  border: 1px solid rgba(201,161,74,0.25);
+  pointer-events: none;
+}
+.brand-badge {
+  position: absolute;
+  bottom: -20px; left: -20px;
+  background: var(--gold);
+  color: var(--black);
+  padding: 20px 28px;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ── DEPOIMENTOS ───────────────────────────── */
+#depoimentos {
+  background: var(--black);
+  overflow: hidden;
+}
+
+.dep-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.slider-wrap {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.slide {
+  min-width: 100%;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.slide-stars {
+  color: var(--gold);
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  margin-bottom: 28px;
+}
+
+.slide-quote {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+.slide-quote::before { content: '\201C'; color: var(--gold); }
+.slide-quote::after  { content: '\201D'; color: var(--gold); }
+
+.slide-author {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slide-author strong {
+  color: var(--white);
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 48px;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--mid);
+  cursor: none;
+  border: none;
+  transition: background 0.3s, transform 0.3s;
+}
+.dot.active { background: var(--gold); transform: scale(1.4); }
+
+.slider-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.arr-btn {
+  width: 44px; height: 44px;
+  border: 1px solid rgba(201,161,74,0.25);
+  background: none;
+  color: var(--muted);
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.arr-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── CTA ───────────────────────────────────── */
+#cta {
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  background: var(--grafite);
+}
+#cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,161,74,0.1) 0%, transparent 70%);
+  animation: pulse-bg 4s ease-in-out infinite;
+}
+@keyframes pulse-bg {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.cta-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.cta-title em { font-style: italic; color: var(--gold); }
+
+.cta-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 52px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-pulse {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  background: var(--gold);
+  padding: 20px 52px;
+  position: relative;
+  cursor: none;
+  transition: background 0.25s, transform 0.2s;
+}
+.btn-pulse::before {
+  content: '';
+  position: absolute; inset: -6px;
+  border: 1px solid rgba(201,161,74,0.3);
+  animation: ring-pulse 2.5s ease-in-out infinite;
+}
+@keyframes ring-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0; transform: scale(1.12); }
+}
+.btn-pulse:hover { background: var(--gold-lt); transform: translateY(-3px); }
+
+/* ── FOOTER ────────────────────────────────── */
+footer {
+  background: #080809;
+  padding: 80px 60px 40px;
+  border-top: 1px solid rgba(201,161,74,0.12);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(245,245,245,0.06);
+}
+
+.footer-brand .logo {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.footer-brand .logo span { color: var(--gold); }
+.footer-brand p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  max-width: 280px;
+}
+
+.social-links {
+  display: flex;
+  gap: 14px;
+}
+.social-link {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(245,245,245,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--muted);
+  transition: border-color 0.25s, color 0.25s;
+}
+.social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+.footer-col h4 {
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul a {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--white); }
+
+.footer-contact p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.footer-contact svg { flex-shrink: 0; margin-top: 3px; }
+
+.footer-bottom {
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom p { font-size: 0.75rem; color: rgba(154,154,159,0.5); }
+
+/* ── SCROLL REVEAL ─────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal.revealed { opacity: 1; transform: none; }
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── KEYFRAMES ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ── CARBON TEXTURE ────────────────────────── */
+.carbon {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+}
+
+/* ── REDUCED MOTION ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ── RESPONSIVE ────────────────────────────── */
+@media (max-width: 1100px) {
+  .dif-grid { grid-template-columns: repeat(2, 1fr); }
+  .dest-grid { grid-template-columns: repeat(2, 1fr); }
+  .brand-inner { grid-template-columns: 1fr; gap: 60px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links, .nav-cta { display: none; }
+  section { padding: 80px 24px; }
+  #hero { padding: 0; }
+  .hero-content { padding: 0 24px; }
+  .hero-scroll { left: 24px; }
+  .dif-grid { grid-template-columns: 1fr; }
+  .dest-grid { grid-template-columns: 1fr; }
+  .brand-stats { flex-wrap: wrap; gap: 32px; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .hero-corner { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-logo">VELARIS<span>.</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    VELARIS<span class="dot">·</span>MOTORS
+  </a>
+  <ul class="nav-links">
+    <li><a href="#destaques">Estoque</a></li>
+    <li><a href="#brand">Sobre</a></li>
+    <li><a href="#depoimentos">Clientes</a></li>
+    <li><a href="#cta">Contato</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Agendar</a>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+
+  <!-- Geometric lines overlay -->
+  <svg class="hero-geo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="450" x2="400" y2="450" stroke="#C9A14A" stroke-width="0.5" opacity="0.5"/>
+    <line x1="1040" y1="0" x2="1040" y2="900" stroke="#C9A14A" stroke-width="0.5" opacity="0.3"/>
+    <rect x="900" y="80" width="320" height="180" fill="none" stroke="#C9A14A" stroke-width="0.5" opacity="0.25"/>
+    <circle cx="1180" cy="680" r="120" fill="none" stroke="#C9A14A" stroke-width="0.5" opacity="0.2"/>
+    <path d="M1040,0 L1100,80 L1440,80" fill="none" stroke="#C9A14A" stroke-width="0.5" opacity="0.3"/>
+    <line x1="0" y1="200" x2="200" y2="200" stroke="#C9A14A" stroke-width="0.5" opacity="0.2"/>
+    <line x1="0" y1="700" x2="300" y2="700" stroke="#C9A14A" stroke-width="0.5" opacity="0.2"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Campo Grande · MS — Excelência Automotiva</div>
+    <h1 class="hero-title">
+      Dirija o<br><em>extraordinário</em>
+    </h1>
+    <p class="hero-subtitle">Veículos premium selecionados para quem exige mais que mobilidade — exige presença, performance e distinção.</p>
+    <div class="hero-btns">
+      <a href="#destaques" class="btn-primary">Ver estoque</a>
+      <a href="#cta" class="btn-outline">Falar com especialista</a>
+    </div>
+  </div>
+
+  <!-- Gold corner frame -->
+  <svg class="hero-corner" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <path d="M300,0 L300,300" stroke="#C9A14A" stroke-width="1" opacity="0.4"/>
+    <path d="M0,0 L300,0" stroke="#C9A14A" stroke-width="1" opacity="0.4"/>
+    <path d="M220,0 L300,0 L300,80" stroke="#C9A14A" stroke-width="1.5" fill="none"/>
+    <circle cx="300" cy="0" r="4" fill="#C9A14A"/>
+  </svg>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══════════════ DIFERENCIAIS ══════════════ -->
+<section id="diferenciais" class="carbon">
+  <div class="dif-header">
+    <div class="section-label reveal">Por que Velaris</div>
+    <h2 class="section-title reveal">Padrão que <em>define</em> o luxo</h2>
+  </div>
+
+  <div class="dif-grid">
+    <!-- Item 1 -->
+    <div class="dif-item reveal reveal-delay-1">
+      <svg class="dif-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 4L32 16L46 18L36 28L38 42L26 36L14 42L16 28L6 18L20 16Z"/>
+        <circle cx="26" cy="26" r="6"/>
+      </svg>
+      <h3>Revisados e Certificados</h3>
+      <p>Cada veículo passa por inspeção técnica rigorosa com mais de 120 pontos de verificação antes de integrar nosso estoque.</p>
+    </div>
+    <!-- Item 2 -->
+    <div class="dif-item reveal reveal-delay-2">
+      <svg class="dif-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 6L44 14V26C44 36 36 44 26 48C16 44 8 36 8 26V14Z"/>
+        <polyline points="18,26 23,31 34,20"/>
+      </svg>
+      <h3>Garantia Premium</h3>
+      <p>Proteção total com cobertura estendida, assistência 24h e suporte dedicado pelo período contratado.</p>
+    </div>
+    <!-- Item 3 -->
+    <div class="dif-item reveal reveal-delay-3">
+      <svg class="dif-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="20" cy="18" r="8"/>
+        <path d="M8 42C8 34.27 13.37 28 20 28"/>
+        <circle cx="38" cy="22" r="6"/>
+        <path d="M32 42C32 35.37 34.69 30 38 30C41.31 30 44 35.37 44 42"/>
+      </svg>
+      <h3>Atendimento Exclusivo</h3>
+      <p>Consultores especializados disponíveis para orientar sua experiência de aquisição do início ao fim.</p>
+    </div>
+    <!-- Item 4 -->
+    <div class="dif-item reveal reveal-delay-4">
+      <svg class="dif-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="14" width="36" height="26" rx="2"/>
+        <line x1="8" y1="22" x2="44" y2="22"/>
+        <line x1="16" y1="31" x2="22" y2="31"/>
+        <line x1="28" y1="31" x2="36" y2="31"/>
+        <line x1="26" y1="8" x2="26" y2="14"/>
+      </svg>
+      <h3>Financiamento Facilitado</h3>
+      <p>Parceria com as principais instituições financeiras para condições personalizadas com as melhores taxas do mercado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DESTAQUES ══════════════ -->
+<section id="destaques">
+  <div class="dest-header">
+    <div>
+      <div class="section-label reveal">Seleção exclusiva</div>
+      <h2 class="section-title reveal">Veículos em <em>destaque</em></h2>
+    </div>
+    <a href="#cta" class="btn-outline reveal">Ver estoque completo</a>
+  </div>
+
+  <div class="dest-grid">
+    <div class="card reveal reveal-delay-1">
+      <div style="overflow:hidden">
+        <img class="card-img" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75&fm=webp" alt="BMW X6" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">BMW</div>
+        <div class="card-name">X6 M Sport</div>
+        <div class="card-meta">
+          <span class="card-year">2023 · 22.000 km</span>
+          <span class="card-price">R$ 498.000</span>
+        </div>
+        <a href="#cta" class="card-btn">Ver detalhes</a>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-2">
+      <div style="overflow:hidden">
+        <img class="card-img" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=75&fm=webp" alt="Audi Q8" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Audi</div>
+        <div class="card-name">Q8 Quattro</div>
+        <div class="card-meta">
+          <span class="card-year">2023 · 18.500 km</span>
+          <span class="card-price">R$ 539.000</span>
+        </div>
+        <a href="#cta" class="card-btn">Ver detalhes</a>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-3">
+      <div style="overflow:hidden">
+        <img class="card-img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=75&fm=webp" alt="Porsche Cayenne" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Porsche</div>
+        <div class="card-name">Cayenne S</div>
+        <div class="card-meta">
+          <span class="card-year">2022 · 31.000 km</span>
+          <span class="card-price">R$ 612.000</span>
+        </div>
+        <a href="#cta" class="card-btn">Ver detalhes</a>
+      </div>
+    </div>
+
+    <div class="card reveal reveal-delay-4">
+      <div style="overflow:hidden">
+        <img class="card-img" src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&q=75&fm=webp" alt="Mercedes GLE" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Mercedes-Benz</div>
+        <div class="card-name">GLE 450 AMG</div>
+        <div class="card-meta">
+          <span class="card-year">2023 · 14.200 km</span>
+          <span class="card-price">R$ 584.000</span>
+        </div>
+        <a href="#cta" class="card-btn">Ver detalhes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BRAND STORY ══════════════ -->
+<section id="brand">
+  <div class="brand-inner">
+    <div class="brand-text">
+      <div class="section-label reveal">Nossa essência</div>
+      <h2 class="section-title reveal">Mais que <em>veículos</em></h2>
+      <blockquote class="brand-quote reveal">
+        Não vendemos carros. Entregamos experiências.
+      </blockquote>
+      <p class="brand-body reveal">
+        Na Velaris Motors, cada veículo é selecionado com rigor absoluto. Nossa curadoria vai além das especificações técnicas — avaliamos histórico, procedência e a experiência única que cada automóvel é capaz de oferecer. Porque nossos clientes merecem o extraordinário em cada detalhe.
+      </p>
+      <div class="brand-stats reveal">
+        <div>
+          <div class="stat-val">8<span>+</span></div>
+          <div class="stat-label">Anos de mercado</div>
+        </div>
+        <div>
+          <div class="stat-val">400<span>+</span></div>
+          <div class="stat-label">Clientes satisfeitos</div>
+        </div>
+        <div>
+          <div class="stat-val">98<span>%</span></div>
+          <div class="stat-label">Recomendação</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-visual reveal">
+      <img class="brand-car-img" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700&q=80&fm=webp" alt="Velaris Motors" loading="lazy">
+      <div class="brand-frame"></div>
+      <div class="brand-badge">Est. 2016 · Campo Grande</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DEPOIMENTOS ══════════════ -->
+<section id="depoimentos">
+  <div class="dep-header">
+    <div class="section-label reveal" style="justify-content:center">Clientes</div>
+    <h2 class="section-title reveal" style="text-align:center">O que dizem <em>sobre nós</em></h2>
+  </div>
+
+  <div class="slider-wrap reveal">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <div class="slide-stars">★★★★★</div>
+        <p class="slide-quote">Experiência impecável do início ao fim. O atendimento foi digno das maiores marcas internacionais.</p>
+        <div class="slide-author">
+          <strong>Ricardo Almeida</strong>
+          Empresário · São Paulo
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-stars">★★★★★</div>
+        <p class="slide-quote">Nunca imaginei que comprar um carro pudesse ser tão prazeroso. A Velaris transformou completamente minha perspectiva sobre o processo.</p>
+        <div class="slide-author">
+          <strong>Fernanda Costa</strong>
+          Diretora Executiva · Campo Grande
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-stars">★★★★★</div>
+        <p class="slide-quote">A transparência e o profissionalismo são incomparáveis. Meu Porsche foi entregue impecável, dentro do prazo e com toda documentação perfeita.</p>
+        <div class="slide-author">
+          <strong>Marcos Vieira</strong>
+          Médico · Brasília
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-stars">★★★★★</div>
+        <p class="slide-quote">Já comprei três veículos com a Velaris. Cada vez a experiência supera a anterior. Recomendo sem hesitar para quem valoriza o melhor.</p>
+        <div class="slide-author">
+          <strong>Ana Paula Ramos</strong>
+          Advogada · Cuiabá
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-dots" id="dots">
+      <button class="dot active" onclick="goTo(0)" aria-label="Slide 1"></button>
+      <button class="dot" onclick="goTo(1)" aria-label="Slide 2"></button>
+      <button class="dot" onclick="goTo(2)" aria-label="Slide 3"></button>
+      <button class="dot" onclick="goTo(3)" aria-label="Slide 4"></button>
+    </div>
+    <div class="slider-arrows">
+      <button class="arr-btn" onclick="prevSlide()" aria-label="Anterior">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15,18 9,12 15,6"/></svg>
+      </button>
+      <button class="arr-btn" onclick="nextSlide()" aria-label="Próximo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9,18 15,12 9,6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section id="cta">
+  <div class="cta-inner">
+    <p class="cta-eyebrow reveal">Próximo passo</p>
+    <h2 class="cta-title reveal">Seu próximo carro<br>não é <em>comum</em></h2>
+    <p class="cta-sub reveal">Ele está na Velaris. Agende uma visita e deixe nossos especialistas encontrar o veículo perfeito para o seu estilo.</p>
+    <a href="https://wa.me/5567999998888" class="btn-pulse reveal">Agendar atendimento</a>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">VELARIS<span>·</span>MOTORS</div>
+      <p>Onde desempenho encontra elegância. Curadoria premium de veículos de luxo em Campo Grande, MS.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#destaques">Estoque</a></li>
+        <li><a href="#brand">Sobre nós</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#cta">Agendar visita</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Marcas</h4>
+      <ul>
+        <li><a href="#">BMW</a></li>
+        <li><a href="#">Audi</a></li>
+        <li><a href="#">Porsche</a></li>
+        <li><a href="#">Mercedes-Benz</a></li>
+        <li><a href="#">Range Rover</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4>Contato</h4>
+      <p>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A14A" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Av. Afonso Pena, 2450<br>Campo Grande, MS
+      </p>
+      <p>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A14A" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        (67) 99999-8888
+      </p>
+      <p>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A14A" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        contato@velarismotors.com
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Velaris Motors. Todos os direitos reservados.</p>
+    <p style="color:rgba(201,161,74,0.4);letter-spacing:0.1em;font-size:0.65rem">VELARIS · MOTORS</p>
+    <p>Política de Privacidade · Termos de Uso</p>
+  </div>
+</footer>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+/* LOADER */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+    document.getElementById('hero').classList.add('loaded');
+  }, 1600);
+});
+
+/* CUSTOM CURSOR */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+/* SCROLL PROGRESS */
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('scroll-progress').style.width = pct + '%';
+});
+
+/* NAV SCROLL */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* SCROLL REVEAL */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('revealed');
+      observer.unobserve(el.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .dif-item').forEach(el => observer.observe(el));
+
+/* SLIDER */
+let current = 0;
+let autoTimer;
+const slides = document.getElementById('slides');
+const totalSlides = 4;
+
+function goTo(n) {
+  current = n;
+  slides.style.transform = `translateX(-${100 * n}%)`;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === n));
+}
+function nextSlide() { goTo((current + 1) % totalSlides); }
+function prevSlide() { goTo((current - 1 + totalSlides) % totalSlides); }
+
+function startAuto() { autoTimer = setInterval(nextSlide, 5000); }
+function stopAuto()  { clearInterval(autoTimer); }
+
+document.querySelector('.slider-wrap')?.addEventListener('mouseenter', stopAuto);
+document.querySelector('.slider-wrap')?.addEventListener('mouseleave', startAuto);
+startAuto();
+
+/* PARALLAX HERO */
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('heroBg');
+  if (!hero) return;
+  const y = window.scrollY;
+  hero.style.transform = `scale(1) translateY(${y * 0.3}px)`;
+});
+</script>
+</body>
+</html>
